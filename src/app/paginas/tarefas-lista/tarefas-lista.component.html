@@ -1,0 +1,77 @@
+<div class="container">
+  <div class="stack">
+    <div class="toolbar card">
+      <h2 style="margin:0">Tarefas</h2>
+      <div class="actions">
+        <a class="btn" routerLink="/tarefas/novo">Nova Tarefa</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="filters row">
+        <input placeholder="Buscar por texto" [(ngModel)]="q" (keyup.enter)="carregar()" style="min-width:260px">
+        <select [(ngModel)]="status" style="min-width:200px">
+          <option [ngValue]="undefined">Todos os status</option>
+          <option *ngFor="let s of [StatusTarefa.PENDENTE, StatusTarefa.EM_ANDAMENTO, StatusTarefa.CONCLUIDA]" [ngValue]="s">{{s}}</option>
+        </select>
+        <button class="btn" (click)="carregar()">Buscar</button>
+        <button class="btn btn-ghost" (click)="q=''; status=undefined; pagina=0; carregar()">Limpar</button>
+      </div>
+    </div>
+
+    <div class="card table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th (click)="trocarOrdenacao('id')">ID</th>
+            <th (click)="trocarOrdenacao('titulo')">Título</th>
+            <th (click)="trocarOrdenacao('status')">Status</th>
+            <th (click)="trocarOrdenacao('dataCriacao')">Criada em</th>
+            <th style="cursor:default">Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let t of itens">
+            <td>{{t.id}}</td>
+            <td>{{t.titulo}}</td>
+            <td>
+              <span
+                class="badge"
+                [ngClass]="{
+                  'pendente': t.status==='PENDENTE',
+                  'em-andamento': t.status==='EM_ANDAMENTO',
+                  'concluida': t.status==='CONCLUIDA'
+                }"
+              >
+                {{t.status}}
+              </span>
+            </td>
+            <td>{{t.dataCriacao | date:'dd/MM/yyyy HH:mm'}}</td>
+            <td class="row">
+              <a class="btn btn-outline" [routerLink]="['/tarefas/editar', t.id]">Editar</a>
+              <button class="btn btn-danger" (click)="excluir(t.id)">Excluir</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card paginacao">
+      <div class="controls">
+        <button class="btn btn-ghost" [disabled]="pagina===0" (click)="pagina=pagina-1; carregar()">Anterior</button>
+        <span class="help">Página <b>{{pagina+1}}</b></span>
+        <button class="btn btn-ghost" [disabled]="(pagina+1)*tamanho>=total" (click)="pagina=pagina+1; carregar()">Próxima</button>
+      </div>
+
+      <div class="controls">
+        <span class="help">Itens por página</span>
+        <select [(ngModel)]="tamanho" (change)="pagina=0; carregar()" style="width:auto">
+          <option [ngValue]="5">5</option>
+          <option [ngValue]="10">10</option>
+          <option [ngValue]="20">20</option>
+        </select>
+        <span class="help">Total: {{total}}</span>
+      </div>
+    </div>
+  </div>
+</div>

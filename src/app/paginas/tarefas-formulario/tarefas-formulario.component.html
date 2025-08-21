@@ -1,0 +1,51 @@
+<div class="container">
+  <div class="stack">
+    <div class="card">
+      <h2>{{ form.value.id ? 'Editar Tarefa' : 'Nova Tarefa' }}</h2>
+    </div>
+
+    <form class="card form" [formGroup]="form" (ngSubmit)="salvar()">
+      <div class="field">
+        <label for="titulo">Título</label>
+        <input id="titulo" formControlName="titulo" placeholder="Ex.: Ajustar endpoint de tarefas">
+        <div class="error" *ngIf="form.controls.titulo.invalid && form.controls.titulo.touched">
+          Informe o título (máx. 120).
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="descricao">Descrição</label>
+        <textarea id="descricao" rows="5" formControlName="descricao" placeholder="Detalhe o que precisa ser feito..."></textarea>
+        <div class="error" *ngIf="form.controls.descricao.invalid && form.controls.descricao.touched">
+          Informe a descrição (máx. 2000).
+        </div>
+      </div>
+
+      <div class="row" style="gap:16px">
+        <div class="field" style="min-width:220px; flex:1">
+          <label for="status">Status</label>
+          <select id="status" formControlName="status">
+            <option *ngFor="let s of [StatusTarefa.PENDENTE, StatusTarefa.EM_ANDAMENTO, StatusTarefa.CONCLUIDA]" [ngValue]="s">{{s}}</option>
+          </select>
+        </div>
+
+        <div class="field" style="min-width:260px; flex:1">
+          <label for="usuario">Usuário (atualização)</label>
+          <input id="usuario" formControlName="usuarioAtualizacao" placeholder="seu.usuario">
+        </div>
+      </div>
+
+      <div *ngIf="dataAtualizacao" class="field">
+        <label>Alterado em</label>
+        <div class="help">
+          {{ dataAtualizacao | date:'dd/MM/yyyy HH:mm' }}
+        </div>
+      </div>
+
+      <div class="row" style="justify-content: space-between; margin-top: 4px">
+        <a class="btn btn-ghost" routerLink="/tarefas">Voltar</a>
+        <button class="btn" type="submit" [disabled]="form.invalid">Salvar</button>
+      </div>
+    </form>
+  </div>
+</div>

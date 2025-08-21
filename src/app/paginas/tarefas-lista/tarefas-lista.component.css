@@ -1,0 +1,3 @@
+/* Mantém local se quiser personalizar sem afetar o global */
+td .btn { padding: 6px 10px; border-radius: 10px; }
+td .btn + .btn { margin-left: 8px; }

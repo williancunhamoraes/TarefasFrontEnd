@@ -1,1 +1,159 @@
 /* You can add global styles to this file, and also import other style files */
+/* ---------- Reset & base ---------- */
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: Inter, Roboto, "Segoe UI", -apple-system, Arial, sans-serif;
+  color: #101828;
+  background: #f6f7f9;
+  line-height: 1.4;
+}
+
+/* ---------- Paleta / tokens ---------- */
+:root{
+  --bg: #f6f7f9;
+  --card: #ffffff;
+  --text: #101828;
+  --subtle: #667085;
+  --muted: #98a2b3;
+
+  --primary: #2563eb;      /* azul */
+  --primary-600: #1d4ed8;
+  --primary-700: #1e40af;
+
+  --ring: rgba(37,99,235,0.35);
+  --ok: #16a34a;
+  --warn: #f59e0b;
+  --danger: #dc2626;
+
+  --radius: 16px;
+  --shadow: 0 10px 25px rgba(2, 8, 23, .08);
+}
+
+/* ---------- Utilidades ---------- */
+.container {
+  max-width: 1080px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+}
+.stack { display: grid; gap: 16px; }
+.row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+
+h1, h2 { margin: 0 0 12px; }
+h2 { font-size: 20px; }
+
+td .btn,
+td a.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  min-width: 80px; /* garante largura mínima */
+  text-align: center;
+  text-decoration: none; /* tira sublinhado do link */
+}
+
+/* ---------- Inputs / botões ---------- */
+input, textarea, select {  
+  padding: 10px 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  background: #fff;
+  outline: none;
+  transition: box-shadow .2s, border-color .2s;
+  font-size: 14px;
+}
+input:focus, textarea:focus, select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px var(--ring);
+}
+
+button, .btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform .06s ease, background .2s ease, box-shadow .2s;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.18);
+}
+button:hover, .btn:hover { background: var(--primary-600); }
+button:active, .btn:active { transform: translateY(1px); }
+button[disabled] { opacity: .6; cursor: not-allowed; box-shadow: none; }
+
+.btn-outline {
+  background: transparent; color: var(--primary);
+  border-color: var(--primary);
+  box-shadow: none;
+}
+.btn-danger { background: var(--danger); box-shadow: 0 4px 14px rgba(220,38,38,.18); }
+.btn-ghost { background: transparent; color: var(--subtle); border: 1px solid #e5e7eb; }
+
+/* ---------- Tabela ---------- */
+.table-wrap { overflow: auto; border-radius: 14px; border: 1px solid #eef0f3; }
+table { width: 100%; border-collapse: collapse; min-width: 760px; background: #fff; }
+thead th {
+  text-align: left; font-size: 12px; letter-spacing: .02em; color: var(--subtle);
+  background: #f8fafc; padding: 12px; position: sticky; top: 0; cursor: pointer;
+}
+tbody td { padding: 14px 12px; border-top: 1px solid #f1f5f9; }
+tbody tr:hover { background: #f9fafb; }
+.badge {
+  font-size: 12px; padding: 6px 10px; border-radius: 999px; font-weight: 600;
+  display: inline-flex; align-items: center; gap: 6px; border: 1px solid transparent;
+}
+.badge.pendente { color: #92400e; background: #fffbeb; border-color: #f59e0b33; }
+.badge.em-andamento { color: #1e3a8a; background: #eff6ff; border-color: #2563eb33; }
+.badge.concluida { color: #065f46; background: #ecfdf5; border-color: #10b98133; }
+
+/* ---------- Filtros / header ---------- */
+.toolbar {
+  display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap;
+}
+.toolbar .filters { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.toolbar .actions { display: flex; gap: 10px; }
+
+/* ---------- Form ---------- */
+.form {
+  display: grid; gap: 16px;
+}
+.form .field { display: grid; gap: 8px; }
+.form label { font-size: 13px; color: var(--subtle); }
+.help { font-size: 12px; color: var(--muted); }
+.error { font-size: 12px; color: var(--danger); margin-top: -4px; }
+
+/* ---------- Paginação ---------- */
+.paginacao {
+  display: flex; align-items: center; gap: 10px; justify-content: space-between; flex-wrap: wrap;
+  margin-top: 12px;
+}
+.paginacao .controls { display: flex; align-items: center; gap: 10px; }
+
+/* ---------- Links ---------- */
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ---------- Dark mode (opcional, ativar adicionando .dark no <body>) ---------- */
+body.dark {
+  --bg:#0b1220; --card:#0f172a; --text:#e2e8f0; --subtle:#94a3b8; --muted:#64748b;
+  background: var(--bg); color: var(--text);
+}
+body.dark input, body.dark textarea, body.dark select { background:#0b1220; color:var(--text); border-color:#27324a; }
+body.dark table { background:#0f172a; }
+body.dark thead th { background:#0b1220; color:#9fb1d1; }
+body.dark tbody tr:hover { background:#0b1220; }
